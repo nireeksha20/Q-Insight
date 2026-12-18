@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import "./App.css";
 
-const API = "https://smallest-accurate-booking-realty.trycloudflare.com";
+const API = "https://mothers-air-maximum-zum.trycloudflare.com";
 
 export default function App() {
   const [file, setFile] = useState(null);
