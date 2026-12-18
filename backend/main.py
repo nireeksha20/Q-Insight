@@ -397,10 +397,16 @@ def inspect_image(image_path: Path):
     rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
     pil_image = Image.fromarray(rgb)
 
+    
     preprocess = transforms.Compose([
         transforms.Resize((256, 256)),
         transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
     ])
+
 
     tensor = preprocess(pil_image).unsqueeze(0)
     batch = ImageBatch(image=tensor)
@@ -741,7 +747,7 @@ PATCHCORE_CHECKPOINT = (
 
 # Temporary diagnostic threshold from the v2 evaluation.
 # This threshold is not yet validated for deployment.
-PATCHCORE_THRESHOLD = 50.0
+PATCHCORE_THRESHOLD = 51.0
 
 _patchcore_model = None
 
